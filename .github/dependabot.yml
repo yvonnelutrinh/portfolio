@@ -10,9 +10,9 @@
 # Dependabot rule in the repo's settings (Settings > Advanced Security >
 # Dependabot rules) that opens a pull request only for critical alerts; the
 # repo-wide "Dependabot security updates" switch stays off so that rule
-# decides. Every alert, whatever its severity, still shows in the Security tab
-# and by email, and the weekly Security audit workflow fails on high or
-# critical npm findings.
+# decides. Alerts still show in the Security tab (GitHub auto-dismisses some
+# low-impact devDependency ones) and by email, and the weekly Security audit
+# workflow fails on high or critical npm findings.
 #
 # To turn weekly updates back on, raise open-pull-requests-limit above 0.
 version: 2
