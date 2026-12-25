@@ -11,7 +11,7 @@ A creative developer and designer portfolio that showcases selected works, proje
 
 ## Featured work
 - [Wander](https://yvonnelutrinh.com/#/work/wander): a calm digital space against creative block, with a generative sound bath and Gemini-powered reflections.
-- [Lilguy](https://yvonnelutrinh.com/#/work/lilguy): a Chrome extension that makes productivity tracking fun, sorting sites with AI.
+- [LilGuy](https://yvonnelutrinh.com/#/work/lilguy): a Chrome extension that makes productivity tracking fun, sorting sites with AI.
 - [Creative World](https://yvonnelutrinh.com/#/work/creative-world): a responsive e-commerce site for Corex Creative, from Figma to Webflow.
 - [Pokémon Valentine](https://yvonnelutrinh.com/#/work/pokemon-valentine): a Valentine's card generator built in a 24-hour hackathon.
 - [BizBot](https://yvonnelutrinh.com/#/work/bizbot): AI recommendations for small businesses, built for a Microsoft hackathon.
@@ -35,6 +35,6 @@ A creative developer and designer portfolio that showcases selected works, proje
 - **ESLint** (linting)
 
 ## Contact
-- Email: [hello@yvonnelutrinh.com](mailto:hello@yvonnelutrinh.com)
+- Email: hello[at]yvonnelutrinh.com
 - LinkedIn: [linkedin.com/in/yvonnelutrinh](https://www.linkedin.com/in/yvonnelutrinh/)
 - GitHub: [github.com/yvonnelutrinh](https://github.com/yvonnelutrinh)
