@@ -1,0 +1,39 @@
+# Checks the site's npm packages against npm's list of known vulnerabilities,
+# and fails on anything rated high or critical.
+#
+# It runs on any pull request that changes package.json or its lock file, so a
+# vulnerable package can't be added unnoticed, and every Monday morning, to
+# catch vulnerabilities published since. Dependabot alerts cover the same
+# ground; this is a second net that doesn't depend on alert emails.
+#
+# It reads only the lock file (nothing is installed or run), so it takes
+# seconds of GitHub's free minutes.
+name: Security audit
+
+on:
+  pull_request:
+    paths:
+      - package.json
+      - package-lock.json
+      - .github/workflows/security-audit.yml
+  schedule:
+    - cron: "0 14 * * 1" # Mondays, 9 am Toronto time in winter (10 am in summer)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    name: Known vulnerabilities in npm packages
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: npm audit (fails on high or critical)
+        run: npm audit --package-lock-only --audit-level=high

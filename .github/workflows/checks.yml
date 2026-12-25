@@ -1,0 +1,35 @@
+# Builds the site on every pull request, so an update that breaks the build
+# (Dependabot's included) shows up red before it is merged and deployed.
+# It runs the same steps as deploy.yml, on the same Node version, but deploys
+# nothing.
+name: Checks
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A new push to the same pull request stops the build still running for the
+# previous one, which keeps within GitHub's free minutes.
+concurrency:
+  group: checks-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Site builds
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Type check and build
+        run: npm run build

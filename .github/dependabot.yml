@@ -1,0 +1,45 @@
+# Dependabot keeps the site's third-party code up to date and flags known
+# vulnerabilities in it.
+#
+# It watches two things: the npm packages in package.json (React, Vite,
+# Tailwind and the rest) and the GitHub Actions used by the workflows in
+# .github/workflows/.
+#
+# Security fixes come as their own pull requests as soon as a vulnerability is
+# published, once "Dependabot security updates" is on in the repo's settings.
+# Ordinary updates come once a week, grouped into one pull request per kind,
+# and wait 7 days after a release so a bad or hijacked release has time to be
+# caught and pulled first (the wait does not apply to security fixes).
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "09:00"
+      timezone: America/Toronto
+    cooldown:
+      default-days: 7
+    groups:
+      npm-packages:
+        patterns: ["*"]
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "npm packages"
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "09:00"
+      timezone: America/Toronto
+    cooldown:
+      default-days: 7
+    groups:
+      github-actions:
+        patterns: ["*"]
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "GitHub Actions"
