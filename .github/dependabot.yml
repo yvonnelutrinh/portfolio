@@ -10,6 +10,10 @@
 # Ordinary updates come once a week, grouped into one pull request per kind,
 # and wait 7 days after a release so a bad or hijacked release has time to be
 # caught and pulled first (the wait does not apply to security fixes).
+#
+# For npm, only minor and patch updates are grouped. Each major upgrade comes
+# as its own pull request, so one that needs code changes doesn't hold back
+# the safe updates.
 version: 2
 updates:
   - package-ecosystem: npm
@@ -24,6 +28,7 @@ updates:
     groups:
       npm-packages:
         patterns: ["*"]
+        update-types: ["minor", "patch"]
     open-pull-requests-limit: 5
     commit-message:
       prefix: "npm packages"
