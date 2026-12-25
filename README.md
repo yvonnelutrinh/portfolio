@@ -1,47 +1,40 @@
 # Yvonne Lu Trinh's Portfolio
 
-Built by **Yvonne Lu Trinh**
+The personal portfolio of **Yvonne Lu Trinh**, a creative developer and designer based in Toronto.
 
-**Live Demo:** [https://yvonnelutrinh.com](https://yvonnelutrinh.com)
+**Live site:** [yvonnelutrinh.com](https://yvonnelutrinh.com)
 
-## Description
-A creative developer and designer portfolio for Yvonne Lu Trinh. This website showcases selected works, projects, and creative experiments, blending interactive design with modern web development. The site features custom components such as an animated image slider, project windows, and responsive layouts, all crafted to highlight both technical and artistic skills.
+[![Home page of yvonnelutrinh.com](docs/preview.png)](https://yvonnelutrinh.com)
 
-## Tools & Technologies
-- **React 19** (with TypeScript)
+## About
+A creative developer and designer portfolio that showcases selected works, projects and creative experiments, blending interactive design with modern web development. Each project has its own case study covering the process and the impact.
+
+## Featured work
+- [Wander](https://yvonnelutrinh.com/#/work/wander): a calm digital space against creative block, with a generative sound bath and Gemini-powered reflections.
+- [LilGuy](https://yvonnelutrinh.com/#/work/lilguy): a Chrome extension that makes productivity tracking fun, sorting sites with AI.
+- [Creative World](https://yvonnelutrinh.com/#/work/creative-world): a responsive e-commerce site for Corex Creative, from Figma to Webflow.
+- [Pokémon Valentine](https://yvonnelutrinh.com/#/work/pokemon-valentine): a Valentine's card generator built in a 24-hour hackathon.
+- [BizBot](https://yvonnelutrinh.com/#/work/bizbot): AI recommendations for small businesses, built for a Microsoft hackathon.
+- [Responsive Development](https://yvonnelutrinh.com/#/work/development): responsive web apps built from designer mockups and style guides.
+
+## Highlights
+- **Hand-built interactions:** distorting hero text, a typewriter tagline, an animated image slider and desktop-style project windows, animated with Motion.
+- **Pointillism portrait:** the About page portrait is drawn from dots extracted from a photo by a small Python script in `tools/pointillism`.
+- **Fast images:** project images are compressed ahead of time with Sharp (`tools/imageCompress`).
+- **Automatic deploys:** every push to `main` builds the site with GitHub Actions and publishes it to GitHub Pages on a custom domain.
+
+## Built with
+- **React 19** with TypeScript
 - **Vite** (build tool)
-- **Tailwind CSS** (utility-first styling)
-- **Lucide React** (icon set)
-- **Motion** (animation library)
-- **React Router DOM** (routing)
-- **LogRocket, Microsoft Clarity** (analytics)
-- **ESLint** (linting)
+- **Tailwind CSS** (styling)
+- **Motion** (animation)
+- **React Router** (routing)
+- **Lucide React** (icons)
 - **Sharp** (image processing)
+- **LogRocket** and **Microsoft Clarity** (analytics)
+- **ESLint** (linting)
 
-## Run the portfolio locally
-
-### Prerequisites
-- Node.js (v18 or newer recommended)
-- npm (v9 or newer) or compatible package manager
-
-### Installation
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/yvonnelutrinh/portfolio/
-   cd portfolio
-   ```
-2. Install dependencies:
-   ```bash
-   npm install
-   # or
-   yarn install
-   ```
-
-### Running Locally
-Start the local development server:
-```bash
-npm run dev
-# or
-yarn dev
-```
-Visit [http://localhost:5173](http://localhost:5173) in your browser.
+## Contact
+- Email: hello[at]yvonnelutrinh.com
+- LinkedIn: [linkedin.com/in/yvonnelutrinh](https://www.linkedin.com/in/yvonnelutrinh/)
+- GitHub: [github.com/yvonnelutrinh](https://github.com/yvonnelutrinh)
