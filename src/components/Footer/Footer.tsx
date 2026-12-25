@@ -15,7 +15,7 @@ export default function Footer() {
                         EMAIL
                     </h3>
                     <p>
-                        yvonnelutrinh[at]gmail.com
+                        hello[at]yvonnelutrinh.com
                     </p>
                 </div>
 
