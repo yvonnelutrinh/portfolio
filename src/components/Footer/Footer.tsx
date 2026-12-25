@@ -26,15 +26,15 @@ export default function Footer() {
                     <h3 className="text-xl mb-4">
                         EMAIL
                     </h3>
-                    {email ? (
-                        <a href={`mailto:${email}`} className="hover:text-gray-400 transition-colors duration-300 text-white">
-                            {email}
-                        </a>
-                    ) : (
-                        <p>
-                            hello[at]yvonnelutrinh.com
-                        </p>
-                    )}
+                    <p>
+                        {email ? (
+                            <a href={`mailto:${email}`} className="hover:text-gray-400 transition-colors duration-300 text-white">
+                                {email}
+                            </a>
+                        ) : (
+                            "hello[at]yvonnelutrinh.com"
+                        )}
+                    </p>
                 </div>
 
                 <div>
