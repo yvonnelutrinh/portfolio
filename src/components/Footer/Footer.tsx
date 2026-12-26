@@ -1,6 +1,18 @@
+import { useEffect, useState } from "react";
 import TextBanner from "../TextBanner/TextBanner";
 
+// The address is put together in the browser so the full string never
+// appears in the page source or the JS bundle, which keeps simple scrapers away.
+const EMAIL_USER = "hello";
+const EMAIL_DOMAIN = ["yvonnelutrinh", "com"];
+
 export default function Footer() {
+    const [email, setEmail] = useState<string | null>(null);
+
+    useEffect(() => {
+        setEmail(`${EMAIL_USER}@${EMAIL_DOMAIN.join(".")}`);
+    }, []);
+
     return (
         <footer className="bg-black text-white py-16 md:py-32">
             <TextBanner
@@ -15,7 +27,13 @@ export default function Footer() {
                         EMAIL
                     </h3>
                     <p>
-                        hello[at]yvonnelutrinh.com
+                        {email ? (
+                            <a href={`mailto:${email}`} className="hover:text-gray-400 transition-colors duration-300 text-white">
+                                {email}
+                            </a>
+                        ) : (
+                            "hello[at]yvonnelutrinh.com"
+                        )}
                     </p>
                 </div>
 
