@@ -1,15 +1,20 @@
-# Dependabot keeps the site's third-party code up to date and flags known
-# vulnerabilities in it.
+# Dependabot flags known vulnerabilities in the site's third-party code and
+# fixes the critical ones.
 #
 # It watches two things: the npm packages in package.json (React, Vite,
 # Tailwind and the rest) and the GitHub Actions used by the workflows in
 # .github/workflows/.
 #
-# Security fixes come as their own pull requests as soon as a vulnerability is
-# published, once "Dependabot security updates" is on in the repo's settings.
-# Ordinary updates come once a week, grouped into one pull request per kind,
-# and wait 7 days after a release so a bad or hijacked release has time to be
-# caught and pulled first (the wait does not apply to security fixes).
+# Routine version updates are switched off (open-pull-requests-limit: 0), so
+# Dependabot opens no weekly update pull requests. Security fixes come from a
+# Dependabot rule in the repo's settings (Settings > Advanced Security >
+# Dependabot rules) that opens a pull request only for critical alerts; the
+# repo-wide "Dependabot security updates" switch stays off so that rule
+# decides. Alerts still show in the Security tab (GitHub auto-dismisses some
+# low-impact devDependency ones) and by email, and the weekly Security audit
+# workflow fails on high or critical npm findings.
+#
+# To turn weekly updates back on, raise open-pull-requests-limit above 0.
 version: 2
 updates:
   - package-ecosystem: npm
@@ -19,14 +24,7 @@ updates:
       day: monday
       time: "09:00"
       timezone: America/Toronto
-    cooldown:
-      default-days: 7
-    groups:
-      npm-packages:
-        patterns: ["*"]
-    open-pull-requests-limit: 5
-    commit-message:
-      prefix: "npm packages"
+    open-pull-requests-limit: 0
 
   - package-ecosystem: github-actions
     directory: /
@@ -35,11 +33,4 @@ updates:
       day: monday
       time: "09:00"
       timezone: America/Toronto
-    cooldown:
-      default-days: 7
-    groups:
-      github-actions:
-        patterns: ["*"]
-    open-pull-requests-limit: 5
-    commit-message:
-      prefix: "GitHub Actions"
+    open-pull-requests-limit: 0
