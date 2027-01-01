@@ -8,7 +8,7 @@ const projects = [
   { id: 2, title: "LILGUY", slug: "lilguy" },
   { id: 3, title: "CREATIVE WORLD", slug: "creative-world" },
   { id: 4, title: "POKÉMON VALENTINE", slug: "pokemon-valentine" },
-  { id: 5, title: "BIZBOT", slug: "bizbot" },
+  // { id: 5, title: "BIZBOT", slug: "bizbot" }, // hidden for now (Jan 2027)
   { id: 6, title: "RESPONSIVE DEVELOPMENT", slug: "development" },
   // { id: 7, title: "USER EXPERIENCE/INTERFACE", slug: "ux-ui" },
 ]
